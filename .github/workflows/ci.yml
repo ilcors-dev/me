@@ -43,6 +43,9 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
       PR_URL: ${{ github.event.pull_request.html_url }}
+      # The head CI just verified. Without branch protection, a push between
+      # the check and the merge would otherwise merge an unverified head.
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       - id: metadata
         uses: dependabot/fetch-metadata@v3
@@ -52,7 +55,7 @@ jobs:
       - name: Merge minor and patch updates
         id: merge
         if: steps.metadata.outputs.update-type == 'version-update:semver-minor' || steps.metadata.outputs.update-type == 'version-update:semver-patch'
-        run: gh pr merge --merge "$PR_URL"
+        run: gh pr merge --merge --match-head-commit "$PR_HEAD_SHA" "$PR_URL"
 
       - name: Deploy master
         if: steps.merge.outcome == 'success'
