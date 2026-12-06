@@ -1,60 +1,295 @@
-@import 'tailwindcss';
-@plugin "@tailwindcss/typography";
-
-@custom-variant dark (&:is(.dark *));
-
-@theme {
-  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
-  --background-image-gradient-conic: conic-gradient(
-    from 180deg at 50% 50%,
-    var(--tw-gradient-stops)
+:root {
+  color-scheme: light dark;
+  --gray: oklch(65% 0.01 286);
+  --bg: light-dark(#f7f7f8, #151516);
+  --fg: light-dark(
+    color-mix(in srgb, black 95%, var(--gray)),
+    color-mix(in srgb, white 80%, var(--gray))
   );
+  --muted: var(--gray);
+  /* Hover highlight, always paired with black text. */
+  --hl: #7ebc89;
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+html.light {
+  color-scheme: light;
+}
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+html.dark {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 40px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+::selection {
+  background: var(--hl);
+  color: #000;
+}
+
+main {
+  max-width: 560px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0 0 20px;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 40px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1::before,
+h2::before,
+h3::before {
+  color: var(--muted);
+}
+
+h1::before {
+  content: "# ";
+}
+
+h2::before {
+  content: "## ";
+}
+
+h3::before {
+  content: "### ";
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+ul ul {
+  margin: 0;
+  padding-left: 2ch;
+}
+
+li {
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+
+li::before {
+  content: "- ";
+  color: var(--muted);
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+hr {
+  margin: 20px 0;
+  border: 0;
+}
+
+hr::before {
+  content: "---";
+  color: var(--muted);
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus-visible {
+  background: var(--hl);
+  color: #000;
+  text-decoration: none;
+  outline: none;
+}
+
+.muted,
+time {
+  color: var(--muted);
+}
+
+a:hover .muted,
+a:focus-visible .muted {
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--hl);
+  color: #000;
+  outline: none;
+}
+
+.header {
+  display: flex;
+  gap: 2ch;
+  align-items: center;
+}
+
+.header img {
+  display: block;
+}
+
+.cursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }
 
-@utility text-balance {
-  text-wrap: balance;
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2ch;
+  margin: 40px 0;
 }
 
-@layer utilities {
-  :root {
-    --foreground-rgb: 0, 0, 0;
-    --background-start-rgb: 214, 219, 220;
-    --background-end-rgb: 255, 255, 255;
-  }
+.tabs [aria-current="page"] {
+  font-weight: 700;
+  text-decoration: none;
+}
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --foreground-rgb: 255, 255, 255;
-      --background-start-rgb: 0, 0, 0;
-      --background-end-rgb: 0, 0, 0;
-    }
-  }
+.spaced > li + li {
+  margin-top: 20px;
+}
 
-  /* body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-} */
+.footer {
+  margin-top: 80px;
+  color: var(--muted);
+}
+
+.memoji:hover,
+.memoji:focus-visible {
+  background: none;
+}
+
+.art {
+  margin: 0 0 80px;
+}
+
+.art .frame {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid light-dark(#dcdce0, #2c2c30);
+  cursor: zoom-in;
+}
+
+.art .frame:hover,
+.art .frame:focus-visible {
+  background: none;
+  border-color: var(--muted);
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.label {
+  margin-top: 10px;
+}
+
+.label strong {
+  text-transform: uppercase;
+}
+
+.note {
+  color: var(--muted);
+  font-style: italic;
+}
+
+dialog.viewer {
+  max-width: 95vw;
+  max-height: 95vh;
+  padding: 20px;
+  border: 1px solid light-dark(#dcdce0, #2c2c30);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+dialog.viewer::backdrop {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+
+dialog.viewer figure {
+  margin: 0;
+}
+
+dialog.viewer img {
+  display: block;
+  width: auto;
+  max-width: 90vw;
+  height: auto;
+  max-height: 78vh;
+  margin: 0 auto;
+  cursor: zoom-out;
+}
+
+.gol-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.gol-bar {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2ch;
+  padding: 4px 10px;
+  background: #000;
+  color: #30ff88;
+  border: 1px solid #30ff88;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px;
+  }
 }

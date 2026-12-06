@@ -1,7 +1,7 @@
-import Navbar from "@/components/navbar";
-import { CalendarIcon } from "lucide-react";
+import MdLink from "@/components/md-link";
+import Shell from "@/components/shell";
+import { posts } from "@/content/posts";
 import { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "✍🏻  Blog",
@@ -11,25 +11,16 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className="container mx-auto p-4 sm:p-10 lg:p-6">
-      <Navbar />
-      <div className="mt-10">
-        <h1 className="text-center text-2xl font-bold sm:text-start sm:text-4xl">
-          ✍🏻  Blog
-        </h1>
-
-        <div className="mt-14 space-y-4">
-          <Link href="/blog/maang" className="group">
-            <p className="text-xl font-bold group-hover:underline">
-              My journey to MAANG
-            </p>
-            <div className="mt-1 flex items-center text-sm text-gray-500 dark:text-gray-400">
-              <CalendarIcon className="mr-2 h-4 w-4" />
-              <time dateTime="2024-11-04">November 4, 2024</time>
-            </div>
-          </Link>
-        </div>
-      </div>
-    </main>
+    <Shell>
+      <h1>Blog</h1>
+      <ul>
+        {posts.map((post) => (
+          <li key={post.slug}>
+            <time dateTime={post.date}>{post.date}</time>{" "}
+            <MdLink href={`/blog/${post.slug}`}>{post.title}</MdLink>
+          </li>
+        ))}
+      </ul>
+    </Shell>
   );
 }

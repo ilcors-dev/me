@@ -1,11 +1,14 @@
-import classNames from "classnames";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Metadata } from "next";
 import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 
-const inter = Inter({ subsets: ["latin"] });
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
   icons: {
@@ -51,29 +54,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={mono.variable} suppressHydrationWarning>
       <head>
-        <meta charSet="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
         <Script src="https://sa.ilcors.dev/latest.js" data-collect-dnt="true" />
       </head>
-      <body
-        className={classNames(
-          "relative m-0 flex h-screen flex-col bg-white dark:bg-black dark:text-white",
-          inter.className,
-        )}
-      >
-        <div className="relative transition-all duration-300">
-          {/* <ThemeSwitcher className="absolute right-4 z-10" /> */}
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem={true}
-          >
-            {children}
-          </ThemeProvider>
-        </div>
-        {/* <Footer /> */}
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
