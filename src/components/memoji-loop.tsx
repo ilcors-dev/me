@@ -34,7 +34,7 @@ const MemojiLoop: React.FC = () => {
         src={currentMemoji}
         width={72}
         height={72}
-        priority
+        preload
       />
     </Link>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import type { Artwork } from "@/content/arts";
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 function Label({ art }: { art: Artwork }) {
@@ -45,13 +46,12 @@ export default function Gallery({ arts }: { arts: Artwork[] }) {
               onClick={() => show(art)}
               aria-label={`View ${art.title} full size`}
             >
-              {/* Static export: next/image cannot optimize, a plain img is enough. */}
-              <img
+              <Image
                 src={art.image.src}
                 width={art.image.width}
                 height={art.image.height}
                 alt={`${art.title} by ${art.author}`}
-                loading={i === 0 ? "eager" : "lazy"}
+                preload={i === 0}
               />
             </button>
             <Label art={art} />
@@ -71,7 +71,7 @@ export default function Gallery({ arts }: { arts: Artwork[] }) {
       >
         {open && (
           <figure>
-            <img
+            <Image
               src={open.image.src}
               width={open.image.width}
               height={open.image.height}
