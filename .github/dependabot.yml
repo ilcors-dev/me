@@ -10,6 +10,21 @@ updates:
     open-pull-requests-limit: 10
     pull-request-branch-name:
       separator: "-"
+    groups:
+      # Pinned to the same exact version; they must move together.
+      next:
+        patterns: ["next", "@next/*", "eslint-config-next"]
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+    ignore:
+      # eslint-config-next 16.5 accepts typescript >=4.8.4 <6.1.0.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
+      # eslint-plugin-react, -import and -jsx-a11y (via eslint-config-next)
+      # do not accept ESLint 10 yet.
+      - dependency-name: "eslint"
+        versions: [">=10.0.0"]
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
