@@ -28,14 +28,13 @@ const MemojiLoop: React.FC = () => {
   }, []);
 
   return (
-    <Link href="/">
+    <Link href="/" className="memoji" aria-label="Home">
       <Image
-        id="memoji"
-        alt="logo"
+        alt="Luca's memoji"
         src={currentMemoji}
-        width={128}
-        height={128}
-        className="object-cover transition-all duration-500 ease-in-out sm:h-[136px] sm:w-[136px] lg:h-[172px] lg:w-[172px]"
+        width={72}
+        height={72}
+        priority
       />
     </Link>
   );
